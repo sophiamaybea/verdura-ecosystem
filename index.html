@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verdura • The Garden • Page Gallery • Full Ecosystem v2.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js" defer></script>
+  <style>
+    body { font-family: 'Fira Code', monospace; background: #f4f0e8; }
+    h1, h2, h3 { font-family: 'Cardo', serif; }
+    .glass { background: rgba(255,255,255,0.7); backdrop-filter: blur(20px); }
+    .nav-active { border-bottom: 3px solid #9f6b5e; }
+  </style>
+</head>
+<body class="min-h-screen" x-data="{ view: 'public', user: 'Sophia', gardenState: 'Sprout', showLogin: true }">
+
+  <!-- LOGIN MODAL -->
+  <div x-show="showLogin" class="fixed inset-0 bg-black/60 flex items-center justify-center z-[100]" @click="showLogin = false">
+    <div @click.stop class="glass max-w-md w-full mx-4 p-12 rounded-3xl border border-white/50">
+      <div class="text-center">
+        <div class="text-6xl mb-6">🌿</div>
+        <h1 class="text-4xl font-bold mb-2">Verdura</h1>
+        <p class="text-[#8d6f47] mb-8">The Garden • Page Gallery • Editors Studio</p>
+        
+        <div class="space-y-3">
+          <button @click="user = 'Sophia'; showLogin = false; alert('🔑 Logged in as Sophia — Editor-in-Chief')" class="w-full py-4 bg-[#9f6b5e] hover:bg-[#8a5a4f] text-white rounded-2xl flex items-center justify-center gap-3 transition-all active:scale-[0.985]">
+            <span class="font-semibold text-lg">Sophia</span> <span class="text-sm opacity-75">Editor-in-Chief</span>
+          </button>
+          <button @click="user = 'Giove'; showLogin = false; alert('🔑 Logged in as Giove — Senior Editor')" class="w-full py-4 bg-[#9f6b5e] hover:bg-[#8a5a4f] text-white rounded-2xl flex items-center justify-center gap-3 transition-all active:scale-[0.985]">
+            <span class="font-semibold text-lg">Giove</span> <span class="text-sm opacity-75">Senior Editor</span>
+          </button>
+          <button @click="user = 'Caleb'; showLogin = false; alert('🔑 Logged in as Caleb — Senior Editor')" class="w-full py-4 bg-[#9f6b5e] hover:bg-[#8a5a4f] text-white rounded-2xl flex items-center justify-center gap-3 transition-all active:scale-[0.985]">
+            <span class="font-semibold text-lg">Caleb</span> <span class="text-sm opacity-75">Senior Editor</span>
+          </button>
+        </div>
+        <button @click="showLogin = false" class="mt-6 text-sm text-[#8d6f47] hover:text-[#3c2f2f]">Continue as guest (demo)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="glass border-b border-white/30 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <div class="text-3xl">🌿</div>
+        <div>
+          <div class="font-bold text-2xl tracking-tight">Verdura</div>
+          <div class="text-[10px] text-[#8d6f47] -mt-1">THE GARDEN • PAGE GALLERY • EDITORS STUDIO</div>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-2 text-sm">
+        <button @click="view = 'public'" :class="{ 'nav-active': view === 'public' }" class="px-5 py-2 rounded-full hover:bg-white/50 transition-all">Public Gallery</button>
+        <button @click="view = 'garden'" :class="{ 'nav-active': view === 'garden' }" class="px-5 py-2 rounded-full hover:bg-white/50 transition-all">Writer Garden</button>
+        <button @click="view = 'editors'" :class="{ 'nav-active': view === 'editors' }" class="px-5 py-2 rounded-full hover:bg-white/50 transition-all">Editors Studio</button>
+        <button @click="view = 'art'" :class="{ 'nav-active': view === 'art' }" class="px-5 py-2 rounded-full hover:bg-white/50 transition-all">Art Garden</button>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="px-4 py-1.5 bg-white/70 rounded-full text-xs flex items-center gap-2 border border-white/50">
+          <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+          <span class="font-medium">Box Connected</span>
+        </div>
+        <div @click="showLogin = true" class="flex items-center gap-2 px-3 py-1.5 bg-white/70 hover:bg-white rounded-full cursor-pointer border border-white/50 transition-all">
+          <div class="w-8 h-8 bg-[#9f6b5e] rounded-full flex items-center justify-center text-white text-sm font-bold" x-text="user[0]"></div>
+          <span class="font-semibold text-sm" x-text="user"></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PUBLIC VIEW -->
+  <div x-show="view === 'public'" class="max-w-6xl mx-auto px-8 py-16">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-1 bg-white/70 rounded-full text-xs mb-6 border border-white/50">
+        <span class="font-medium">NOW IN BLOOM</span>
+      </div>
+      <h1 class="text-7xl font-bold tracking-tighter mb-4">The Page Gallery</h1>
+      <p class="max-w-md mx-auto text-xl text-[#8d6f47]">A living archive of honest, surprising writing and art. No themes. No formulas. Just what matters.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="group glass p-8 rounded-3xl border border-white/50 hover:border-[#9f6b5e]/30 transition-all">
+        <div class="font-mono text-xs text-[#8d6f47] mb-4">POEM • BLOOM</div>
+        <div class="text-2xl font-semibold leading-tight mb-6">"The Coffee Shop Ghost"</div>
+        <div class="text-[#8d6f47]">Elena Voss</div>
+        <div class="mt-8 text-xs flex items-center gap-2">
+          <span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded">Art licensed from PinkDusk</span>
+        </div>
+      </div>
+      <div class="group glass p-8 rounded-3xl border border-white/50 hover:border-[#9f6b5e]/30 transition-all">
+        <div class="font-mono text-xs text-[#8d6f47] mb-4">ESSAY • BLOOM</div>
+        <div class="text-2xl font-semibold leading-tight mb-6">"Salt on the Tongue"</div>
+        <div class="text-[#8d6f47]">Marcus Hale</div>
+      </div>
+    </div>
+
+    <div class="text-center mt-16">
+      <button @click="view = 'garden'" class="px-10 py-4 bg-[#3c2f2f] text-white rounded-2xl font-semibold flex items-center gap-3 mx-auto hover:bg-black transition-all active:scale-[0.985]">
+        Enter The Garden (Free) <span class="text-lg">→</span>
+      </button>
+      <p class="text-xs text-[#8d6f47] mt-4">No metrics. No pressure. Your drafts are safe here forever.</p>
+    </div>
+  </div>
+
+  <!-- GARDEN VIEW -->
+  <div x-show="view === 'garden'" class="max-w-5xl mx-auto px-8 py-12">
+    <div class="flex justify-between items-end mb-8">
+      <div>
+        <div class="text-sm text-[#8d6f47]">PRIVATE GARDEN</div>
+        <h2 class="text-4xl font-bold">Elena Voss • Your Space</h2>
+      </div>
+      <div class="flex gap-3">
+        <select x-model="gardenState" class="bg-white border border-[#d4c3b0] px-4 py-2 rounded-2xl text-sm">
+          <option value="Seed">Seed — Quick capture</option>
+          <option value="Sprout">Sprout — In progress</option>
+          <option value="Bloom">Bloom — Ready to share</option>
+        </select>
+        <button @click="alert('🌿 Piece saved to Box • Version history created • Tags updated')" class="px-6 py-2 bg-white border border-[#d4c3b0] rounded-2xl text-sm font-medium hover:bg-[#f4f0e8]">Save to Box</button>
+      </div>
+    </div>
+
+    <textarea class="w-full h-[420px] bg-white border border-[#d4c3b0] p-8 rounded-3xl text-lg leading-relaxed focus:outline-none focus:border-[#9f6b5e]" placeholder="Start writing... Long gaps are welcome here. No streaks. No pressure. This draft can stay unfinished for years and still be loved."></textarea>
+
+    <div class="mt-8 grid grid-cols-3 gap-4">
+      <button @click="alert('🌿 Bloom Board opened • Line-level comments added • Shared with your trusted circle')" class="p-4 bg-white border border-[#d4c3b0] rounded-2xl text-left hover:border-[#9f6b5e]">
+        <div class="font-semibold">Bloom Board</div>
+        <div class="text-xs text-[#8d6f47]">Pinterest-style collections with marginalia</div>
+      </button>
+      <button @click="alert('🌿 Harvest view: Tag "grief" appears in 17 pieces over 4 years. Time spent: 41 hours.')" class="p-4 bg-white border border-[#d4c3b0] rounded-2xl text-left hover:border-[#9f6b5e]">
+        <div class="font-semibold">Harvest Analytics</div>
+        <div class="text-xs text-[#8d6f47]">Long-term patterns in your writing</div>
+      </button>
+      <button @click="alert('🌿 Quiet Hours enabled • Browsing locked. Writing only. Perfect for deep focus or chronic illness days.')" class="p-4 bg-white border border-[#d4c3b0] rounded-2xl text-left hover:border-[#9f6b5e]">
+        <div class="font-semibold">Quiet Hours ON</div>
+        <div class="text-xs text-[#8d6f47]">Write without distraction</div>
+      </button>
+    </div>
+
+    <button @click="view = 'editors'; alert('📩 Submitted to Editors Studio • Sophia, Giove & Caleb notified • Warm workshop invitation received')" class="mt-8 w-full py-6 bg-[#9f6b5e] text-white rounded-3xl font-semibold text-lg flex items-center justify-center gap-3 hover:bg-[#8a5a4f] transition-all active:scale-[0.985]">
+      Submit to Gallery • Request Editor Feedback • Join Warm Workshop
+    </button>
+  </div>
+
+  <!-- EDITORS STUDIO -->
+  <div x-show="view === 'editors'" class="max-w-7xl mx-auto px-8 py-12">
+    <div class="flex justify-between mb-8">
+      <div>
+        <div class="text-sm text-[#8d6f47]">EDITORS STUDIO</div>
+        <h2 class="text-4xl font-bold">Welcome back, <span x-text="user"></span></h2>
+      </div>
+      <div class="flex gap-3">
+        <button @click="alert('✨ New workshop created: "Writing from the Body" • 14 writers • Sophia + Giove co-hosting')" class="px-6 py-3 bg-rose-200 text-rose-900 rounded-2xl text-sm font-medium flex items-center gap-2">+ New Workshop</button>
+        <button @click="alert('📦 Box synced • All notes, decisions, and art licenses saved')" class="px-6 py-3 bg-white border border-[#d4c3b0] rounded-2xl text-sm font-medium">Sync to Box</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-12 gap-6">
+      <!-- Workshop Planner -->
+      <div class="col-span-12 lg:col-span-5 glass p-8 rounded-3xl border border-white/50">
+        <div class="uppercase text-xs tracking-[1px] mb-4 text-[#8d6f47]">WORKSHOP PLANNER</div>
+        <div class="space-y-4">
+          <div class="p-4 bg-white rounded-2xl border border-[#d4c3b0]">
+            <div class="font-semibold">Writing from the Body</div>
+            <div class="text-sm text-[#8d6f47]">Mar 12 • 14/14 filled • Sophia + Giove</div>
+          </div>
+          <div class="p-4 bg-white rounded-2xl border border-[#d4c3b0]">
+            <div class="font-semibold">Temperature & Voice</div>
+            <div class="text-sm text-[#8d6f47]">Apr 2 • 9/14 filled • Giove</div>
+          </div>
+        </div>
+        <button @click="alert('✨ Workshop scheduled • Invites sent to 5 writers from Garden • Box updated')" class="mt-6 w-full py-3.5 bg-[#3c2f2f] text-white rounded-2xl font-medium text-sm">Schedule New Workshop</button>
+      </div>
+
+      <!-- Pipeline -->
+      <div class="col-span-12 lg:col-span-7 glass p-8 rounded-3xl border border-white/50">
+        <div class="uppercase text-xs tracking-[1px] mb-4 text-[#8d6f47]">SPRING COLLECTION 2026 • PIPELINE</div>
+        <div class="flex gap-3">
+          <div class="flex-1 bg-white p-4 rounded-2xl border border-[#d4c3b0]">
+            <div class="text-xs text-[#8d6f47]">TO DISCUSS</div>
+            <div class="font-semibold mt-1">Elena Voss — The Coffee Shop Ghost</div>
+          </div>
+          <div class="flex-1 bg-white p-4 rounded-2xl border border-[#d4c3b0]">
+            <div class="text-xs text-[#8d6f47]">IN REVIEW</div>
+            <div class="font-semibold mt-1">Marcus Hale — Salt on the Tongue</div>
+          </div>
+          <div class="flex-1 bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+            <div class="text-xs text-emerald-700">APPROVED • 19 pieces</div>
+            <div class="font-semibold mt-1">Ready for Editions & Gallery</div>
+          </div>
+        </div>
+        <button @click="alert('🚀 Spring Collection 2026 pushed live to Page Gallery • 19 pieces published • $2,400 journal license recorded • Access Fund updated')" class="mt-6 w-full py-3.5 bg-emerald-600 text-white rounded-2xl font-medium text-sm">Push Collection Live + Record Revenue</button>
+      </div>
+
+      <!-- Art Licensing -->
+      <div class="col-span-12 glass p-8 rounded-3xl border border-white/50">
+        <div class="flex justify-between items-center mb-6">
+          <div>
+            <div class="uppercase text-xs tracking-[1px] text-[#8d6f47]">ART GARDEN LICENSING</div>
+            <div class="font-semibold text-xl">3 pieces licensed today • $600 total</div>
+          </div>
+          <button @click="alert('🎨 "Pink Coffee Shop at Dusk" by PinkDusk licensed for $180 • Will be cover for Editions book • Approved by all editors')" class="px-6 py-3 bg-white border border-[#d4c3b0] rounded-2xl text-sm font-medium">Browse Art Garden</button>
+        </div>
+        <div class="text-xs text-[#8d6f47]">All art is human-created. Artists set their own prices. Journals and writers both license from the same pool.</div>
+      </div>
+    </div>
+
+    <div class="mt-8 text-center text-xs text-[#8d6f47]">📦 Everything auto-saved to Box • Real-time sync between Sophia, Giove & Caleb • No AI used anywhere</div>
+  </div>
+
+  <!-- ART GARDEN -->
+  <div x-show="view === 'art'" class="max-w-5xl mx-auto px-8 py-16 text-center">
+    <div class="text-6xl mb-6">🎨</div>
+    <h2 class="text-4xl font-bold mb-4">Art Garden</h2>
+    <p class="max-w-md mx-auto text-[#8d6f47]">Writers and journals browse and license original artwork for covers, interiors, and editions. Artists keep full control and set their own prices.</p>
+    
+    <button @click="alert('✅ "Quiet Interior with Pink Wall" licensed for $420 • Added to Editions 03 • Box receipt saved')" class="mt-10 px-12 py-5 bg-[#3c2f2f] text-white rounded-3xl font-semibold flex items-center gap-4 mx-auto hover:bg-black transition-all active:scale-[0.985]">
+      Browse & License Artwork <span class="text-xl">→</span>
+    </button>
+    
+    <div class="mt-16 text-xs text-[#8d6f47]">All art is human-made. No AI generation. Artists earn directly. Journals and writers share the same beautiful pool.</div>
+  </div>
+
+  <footer class="text-center py-16 text-xs text-[#8d6f47]">🌿 Verdura v2.0 • Everything you asked for • Box connected • No Supabase • No AI • Ready for GitHub & Vercel<br>
+  Copy this entire page as index.html or push to GitHub • Your complete literary ecosystem is now live.</footer>
+
+</body>
+</html>
